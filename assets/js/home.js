@@ -19,6 +19,25 @@ const radial = (parent, deg, r1, r2, cls) => {
   });
 };
 
+/* ── Light / dark: the sun is the switch; the choice is remembered ── */
+const sunBtn = document.getElementById('sun');
+if (sunBtn) {
+  const root = document.documentElement;
+  const sync = () => sunBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+  const toggle = () => {
+    const dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    try { localStorage.setItem('icarus.theme', dark ? 'dark' : 'light'); } catch {}
+    sync();
+  };
+  sync();
+  sunBtn.addEventListener('click', toggle);
+  sunBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+}
+
 /* ── Plate ── */
 
 // scale ticks on the outer band: every degree, longer every ten

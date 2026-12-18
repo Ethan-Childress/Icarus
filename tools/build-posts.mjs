@@ -2,7 +2,7 @@
 // Builds blog/posts.json from the Markdown files in blog/posts/.
 //
 //   node tools/build-posts.mjs           rebuild the index once
-//   node tools/build-posts.mjs --serve   preview at http://localhost:8000 (upload posts at /blog/upload.html),
+//   node tools/build-posts.mjs --serve   preview at http://localhost:8000,
 //                                        rebuilding the index on every page load
 //
 // Each post is blog/posts/<slug>.md and starts with front matter:
@@ -89,29 +89,6 @@ const TYPES = {
 
 function serve(port = 8000) {
   createServer(async (req, res) => {
-    // blog/upload.html saves posts here when running locally
-    if (req.method === 'POST' && req.url === '/api/posts') {
-      const reply = (code, body) => res.writeHead(code, { 'Content-Type': 'application/json' }).end(JSON.stringify(body));
-      try {
-        let raw = '';
-        for await (const chunk of req) {
-          raw += chunk;
-          if (raw.length > 5e6) throw new Error('file too large');
-        }
-        const { slug, content, overwrite } = JSON.parse(raw);
-        if (!/^[\w-]+$/.test(slug || '')) return reply(400, { error: 'bad slug' });
-        if (typeof content !== 'string') return reply(400, { error: 'no content' });
-        const file = join(POSTS, slug + '.md');
-        const exists = await stat(file).then(() => true, () => false);
-        if (exists && !overwrite) return reply(409, { error: 'exists' });
-        await writeFile(file, content);
-        await build();
-        console.log(`saved blog/posts/${slug}.md`);
-        return reply(200, { ok: true });
-      } catch (err) {
-        return reply(500, { error: err.message });
-      }
-    }
     try {
       let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
       if (path === '/blog/posts.json') await build();
@@ -127,7 +104,7 @@ function serve(port = 8000) {
     } catch {
       res.writeHead(404, { 'Content-Type': 'text/plain' }).end('404');
     }
-  }).listen(port, '127.0.0.1', () => console.log(`Icarus → http://localhost:${port}  (new posts: /blog/upload.html)`));
+  }).listen(port, '127.0.0.1', () => console.log(`Icarus → http://localhost:${port}`));
 }
 
 const posts = await build();

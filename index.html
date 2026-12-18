@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,6 +7,7 @@
   <meta name="description" content="Icarus: autonomous offensive security.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try { if (localStorage.getItem('icarus.theme') === 'light') delete document.documentElement.dataset.theme; } catch (e) {}</script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/home.js" defer></script>
 </head>
@@ -41,9 +42,11 @@
       <!-- pulsar-map rays; each carries a letter of ΙΚΑΡΟΣ ΔΑΙΔΑΛΟΣ in binary ticks -->
       <g id="rays"></g>
 
-      <!-- the sun -->
-      <g class="sun">
-        <circle r="40" />
+      <!-- the sun: click it to switch between light and dark -->
+      <g class="sun" id="sun" role="button" tabindex="0" aria-label="Dark mode" aria-pressed="true">
+        <title>Toggle dark mode</title>
+        <circle class="sun-hit" r="76" />
+        <circle class="disc" r="40" />
         <circle r="22" class="faint" />
         <circle r="4" class="solid" />
         <g id="corona"></g>
