@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "hello-world",
+    "title": "Hello, world",
+    "date": "2026-12-18",
+    "excerpt": "This is the first post on Icarus. It exists mostly to prove the plumbing works: a Markdown file goes into blog/posts/, and a moment later it's a page with a title, a date and a spot in the table.",
+    "minutes": 1
+  },
+  {
+    "slug": "wax-and-feathers",
+    "title": "Wax and feathers",
+    "date": "2026-12-10",
+    "excerpt": "A placeholder essay about building things slightly beyond your reach. Replace this with something real; it's here so the table has more than one row and you can see how previews look at different lengths.",
+    "minutes": 1
+  },
+  {
+    "slug": "markdown-reference",
+    "title": "Markdown reference",
+    "date": "2026-12-01",
+    "excerpt": "Every element a post can use, so you can see how each one is styled. Delete this post whenever you like, or add draft: true to its front matter to hide it.",
+    "minutes": 1
+  }
+]

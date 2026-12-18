@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Icarus</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script type="module" src="../assets/js/blog.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="crumb">
+      <a href="../"><img src="../assets/favicon.svg" alt="">Icarus</a><span class="sep">/</span><span>blog</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../about/">About</a>
+      <a href="./" aria-current="page">Blog</a>
+    </nav>
+  </header>
+
+  <main class="page wide">
+    <div class="page-title">
+      <h1>Blog</h1>
+      <p data-scramble>notes from a little too close to the sun.</p>
+    </div>
+
+    <div class="post-table">
+      <div class="thead" aria-hidden="true"><span>Date</span><span>Post</span><span>Read</span></div>
+      <ul class="post-list" id="post-list">
+        <li class="loading">loading…</li>
+      </ul>
+    </div>
+    <noscript><p class="meta">The post list needs JavaScript.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Ethan Childress</span>
+    <nav>
+      <a href="../">home</a>
+      <a href="../about/">about</a>
+      <a href="./">blog</a>
+      <a href="upload.html">+ new post</a>
+    </nav>
+  </footer>
+</body>
+</html>
